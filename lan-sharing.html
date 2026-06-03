@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แชร์ผ่าน LAN — AI Generator Studio Docs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: { 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' } } } }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans antialiased">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+        <div class="flex items-center justify-between h-16 px-4 lg:px-6">
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-wand-magic-sparkles text-white text-sm"></i>
+                    </div>
+                    <span class="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI Generator Studio</span>
+                    <span class="hidden sm:inline-block text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full font-medium">Docs</span>
+                </a>
+            </div>
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <input type="text" id="search-input" placeholder="ค้นหาเอกสาร... (Ctrl+K)" class="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                    <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                </button>
+                <a href="https://github.com/tontheonelove/AI-Generator-Studio-Dashboard" target="_blank" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fab fa-github text-gray-600 dark:text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-16">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-72 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 overflow-y-auto z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <nav class="p-4 space-y-1">
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">เริ่มต้นใช้งาน</h3>
+                    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-home w-4 text-center"></i> หน้าแรก
+                    </a>
+                    <a href="getting-started.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-rocket w-4 text-center"></i> Quick Start
+                    </a>
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">การตั้งค่า</h3>
+                    <a href="configuration.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-gear w-4 text-center"></i> การตั้งค่า
+                    </a>
+                    <a href="lan-sharing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                        <i class="fas fa-network-wired w-4 text-center"></i> แชร์ผ่าน LAN
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">ฟีเจอร์</h3>
+                    <a href="features.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-star w-4 text-center"></i> ภาพรวม
+                    </a>
+                    <a href="features.html#image-tab" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-image w-4 text-center"></i> รูปภาพ
+                    </a>
+                    <a href="features.html#video-tab" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-video w-4 text-center"></i> วิดีโอ
+                    </a>
+                    <a href="features.html#audio-tab" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-music w-4 text-center"></i> เพลง
+                    </a>
+                    <a href="features.html#edit-tab" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-pen-to-square w-4 text-center"></i> แก้ไขรูป
+                    </a>
+                    <a href="features.html#tools-tab" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-screwdriver-wrench w-4 text-center"></i> เครื่องมือ
+                    </a>
+                    <a href="features.html#core-features" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-gears w-4 text-center"></i> ระบบหลัก
+                    </a>
+                    <a href="features.html#ui-ux" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-palette w-4 text-center"></i> UI/UX
+                    </a>
+                    <a href="features.html#tech-stack" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-layer-group w-4 text-center"></i> เทคนิค
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">API</h3>
+                    <a href="api-reference.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-code w-4 text-center"></i> API Overview
+                    </a>
+                    <a href="api-reference.html#upload-apis" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-upload w-4 text-center"></i> Upload
+                    </a>
+                    <a href="api-reference.html#generation-apis" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-rocket w-4 text-center"></i> Generation
+                    </a>
+                    <a href="api-reference.html#utility-apis" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-screwdriver-wrench w-4 text-center"></i> Utility
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">ช่วยเหลือ</h3>
+                    <a href="changelog.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-clock-rotate-left w-4 text-center"></i> เวอร์ชัน
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="lg:ml-72 xl:mr-64 min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+                <!-- Breadcrumb -->
+                <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8">
+                    <a href="index.html" class="hover:text-blue-600 transition"><i class="fas fa-home"></i></a>
+                    <i class="fas fa-chevron-right text-[10px]"></i>
+                    <span class="text-gray-900 dark:text-gray-200">แชร์ผ่าน LAN</span>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="mb-10">
+                    <h1 class="text-4xl lg:text-5xl font-bold mb-4">
+                        <i class="fas fa-network-wired text-blue-500 mr-2"></i>
+                        แชร์ผ่าน LAN
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-400">
+                        เปิดให้เครื่องอื่นในวง LAN เดียวกันเข้าถึง AI Generator Studio ได้
+                        เช่น แชร์จาก PC ให้ iPad หรือโน้ตบุ๊คเครื่องอื่นใช้
+                    </p>
+                </div>
+
+                <!-- Overview -->
+                <section class="mb-12">
+                    <div class="p-6 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-800/20 rounded-2xl border border-blue-200 dark:border-blue-800">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lightbulb text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">ทำไมต้องแชร์ผ่าน LAN?</h3>
+                                <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                                    <li>✅ ใช้ AI Generator Studio บน iPad/Tablet ได้</li>
+                                    <li>✅ แชร์ให้เพื่อนในออฟฟิศ/บ้านใช้งานได้</li>
+                                    <li>✅ ไม่ต้องติดตั้งซ้ำหลายเครื่อง ใช้ GPU เครื่องเดียว</li>
+                                    <li>✅ ทำงานจากมือถือได้ ไม่ต้องนั่งหน้า PC</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 1: Find IP -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full font-bold">1</span>
+                        หา IP Address ของเครื่อง Server
+                    </h2>
+
+                    <!-- Tabs for OS -->
+                    <div class="mb-4">
+                        <div class="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1 w-fit">
+                            <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="windows-ip">
+                                <i class="fab fa-windows mr-1"></i> Windows
+                            </button>
+                            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="linux-ip">
+                                <i class="fab fa-linux mr-1"></i> Linux
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Windows -->
+                    <div class="tab-content" id="tab-windows-ip">
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">Command Prompt</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash">ipconfig</code></pre>
+                        </div>
+                        <p class="mt-4 text-gray-600 dark:text-gray-400">หาบรรทัดที่เขียนว่า:</p>
+                        <div class="code-block">
+                            <pre class="!mt-0"><code class="language-bash">IPv4 Address. . . . . . . . . . . : 192.168.1.100  ⬅️ นี่คือ IP ของคุณ</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Linux -->
+                    <div class="tab-content hidden" id="tab-linux-ip">
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">Terminal</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash">ip addr show
+# หรือ
+hostname -I</code></pre>
+                        </div>
+                        <p class="mt-4 text-gray-600 dark:text-gray-400">หา IP ที่ขึ้นต้นด้วย <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">192.168.x.x</code> หรือ <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded">10.x.x.x</code></p>
+                    </div>
+                </section>
+
+                <!-- Step 2: Configure Host -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full font-bold">2</span>
+                        ตั้งค่า Host เป็น 0.0.0.0
+                    </h2>
+
+                    <div class="callout callout-warning mb-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-yellow-800 dark:text-yellow-300 mb-1">สำคัญ!</h4>
+                                <p class="text-sm text-yellow-700 dark:text-yellow-400">
+                                    ค่าเริ่มต้น <code class="bg-yellow-200 dark:bg-yellow-900/50 px-1 rounded text-xs">127.0.0.1</code> อนุญาตเฉพาะเครื่องตัวเองเท่านั้น
+                                    ต้องเปลี่ยนเป็น <code class="bg-yellow-200 dark:bg-yellow-900/50 px-1 rounded text-xs">0.0.0.0</code> เพื่อให้เครื่องอื่นเข้าได้
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="mb-4 text-gray-600 dark:text-gray-400">แก้ไขไฟล์สคริปต์ที่ใช้อยู่:</p>
+
+                    <div class="mb-4">
+                        <div class="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1 w-fit">
+                            <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="windows-config">
+                                <i class="fab fa-windows mr-1"></i> Windows
+                            </button>
+                            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="linux-config">
+                                <i class="fab fa-linux mr-1"></i> Linux
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-windows-config">
+                        <p class="mb-2 text-gray-600 dark:text-gray-400">เปิดไฟล์ <code class="bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded">run_windows_only.bat</code> ด้วย Notepad:</p>
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">run_windows_only.bat</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash"># เดิม
+uvicorn main:app --host 127.0.0.1 --port 8000
+
+# แก้เป็น
+uvicorn main:app --host 0.0.0.0 --port 8000</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="tab-content hidden" id="tab-linux-config">
+                        <p class="mb-2 text-gray-600 dark:text-gray-400">เปิดไฟล์ <code class="bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded">run_linux_only.sh</code>:</p>
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">run_linux_only.sh</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash"># เดิม
+uvicorn main:app --host 127.0.0.1 --port 8000
+
+# แก้เป็น
+uvicorn main:app --host 0.0.0.0 --port 8000</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="callout callout-tip mt-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-lightbulb text-green-500 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-green-800 dark:text-green-300 mb-1">เคล็ดลับ</h4>
+                                <p class="text-sm text-green-700 dark:text-green-400">
+                                    <code class="bg-green-200 dark:bg-green-900/50 px-1 rounded text-xs">0.0.0.0</code> หมายถึง "รับ connection จากทุก IP"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 3: Firewall -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full font-bold">3</span>
+                        เปิด Firewall (Port 8000)
+                    </h2>
+
+                    <div class="mb-4">
+                        <div class="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1 w-fit">
+                            <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="windows-fw">
+                                <i class="fab fa-windows mr-1"></i> Windows
+                            </button>
+                            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="linux-fw">
+                                <i class="fab fa-linux mr-1"></i> Linux
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-windows-fw">
+                        <p class="mb-2 text-gray-600 dark:text-gray-400">เปิด PowerShell แบบ Admin แล้วรัน:</p>
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">PowerShell (Admin)</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash">New-NetFirewallRule -DisplayName "AI Generator Studio" -Direction Inbound -LocalPort 8000 -Protocol TCP -Action Allow</code></pre>
+                        </div>
+                        <p class="mt-4 text-gray-600 dark:text-gray-400">หรือทำผ่าน GUI:</p>
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-gray-600 dark:text-gray-400 ml-4">
+                            <li>เปิด <strong>Windows Defender Firewall</strong></li>
+                            <li>คลิก <strong>Advanced settings</strong></li>
+                            <li>เลือก <strong>Inbound Rules</strong> → <strong>New Rule</strong></li>
+                            <li>เลือก <strong>Port</strong> → <strong>TCP</strong> → <strong>8000</strong></li>
+                            <li>เลือก <strong>Allow the connection</strong></li>
+                        </ol>
+                    </div>
+
+                    <div class="tab-content hidden" id="tab-linux-fw">
+                        <div class="code-block">
+                            <div class="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-xl border-b border-gray-700">
+                                <span class="text-xs text-gray-400 font-mono">Terminal</span>
+                                <button class="copy-btn text-xs text-gray-400 hover:text-white transition flex items-center gap-1">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre class="!mt-0 !rounded-t-none"><code class="language-bash"># สำหรับ UFW (Ubuntu/Debian)
+sudo ufw allow 8000/tcp
+sudo ufw reload
+
+# สำหรับ firewalld (Fedora/CentOS)
+sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --reload</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 4: Access -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full font-bold">4</span>
+                        เข้าใช้งานจากเครื่องอื่น
+                    </h2>
+
+                    <p class="mb-4 text-gray-600 dark:text-gray-400">
+                        บนเครื่องที่ต้องการเข้าใช้งาน (iPad, โน้ตบุ๊ค, มือถือ) 
+                        ที่เชื่อม WiFi วงเดียวกัน ให้เปิดเบราว์เซอร์แล้วพิมพ์:
+                    </p>
+
+                    <div class="p-6 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl border border-green-200 dark:border-green-800 text-center">
+                        <div class="text-sm text-green-700 dark:text-green-300 mb-2">รูปแบบ URL:</div>
+                        <div class="text-2xl font-mono font-bold text-green-900 dark:text-green-200 mb-4">
+                            http://<span class="text-blue-600 dark:text-blue-400">YOUR_IP</span>:8000
+                        </div>
+                        <div class="text-sm text-green-700 dark:text-green-300 mb-2">ตัวอย่าง:</div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-900 rounded-lg border border-green-300 dark:border-green-700">
+                            <i class="fas fa-globe text-green-600"></i>
+                            <code class="font-mono">http://192.168.1.100:8000</code>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700 text-center">
+                            <i class="fas fa-mobile-screen text-3xl text-blue-500 mb-2"></i>
+                            <h4 class="font-semibold">มือถือ</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">iOS/Android</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700 text-center">
+                            <i class="fas fa-tablet-screen-button text-3xl text-purple-500 mb-2"></i>
+                            <h4 class="font-semibold">iPad/Tablet</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">ทำงานสะดวก</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700 text-center">
+                            <i class="fas fa-laptop text-3xl text-pink-500 mb-2"></i>
+                            <h4 class="font-semibold">โน้ตบุ๊ค</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">เครื่องอื่นใน LAN</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Troubleshooting -->
+                <section class="mb-12">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-wrench text-red-500"></i>
+                        แก้ปัญหา (Troubleshooting)
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="p-5 bg-red-50 dark:bg-red-900/10 rounded-xl border border-red-200 dark:border-red-800">
+                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-circle-exclamation text-red-500"></i>
+                                เข้าไม่ได้ "Connection refused"
+                            </h4>
+                            <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1 ml-4">
+                                <li>เช็คว่าแก้ host เป็น <code class="bg-red-200 dark:bg-red-900/50 px-1 rounded text-xs">0.0.0.0</code> แล้วหรือยัง</li>
+                                <li>เช็คว่า Firewall เปิด port 8000 แล้ว</li>
+                                <li>เช็คว่าโปรแกรมยังรันอยู่</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 bg-yellow-50 dark:bg-yellow-900/10 rounded-xl border border-yellow-200 dark:border-yellow-800">
+                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-triangle-exclamation text-yellow-500"></i>
+                                เข้าไม่ได้ "Connection timed out"
+                            </h4>
+                            <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1 ml-4">
+                                <li>เครื่องทั้งสองต้องอยู่ใน WiFi วงเดียวกัน</li>
+                                <li>เช็ค IP ว่าถูกต้อง (ลอง ping ดู)</li>
+                                <li>ลองปิด Antivirus ชั่วคราว</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 bg-blue-50 dark:bg-blue-900/10 rounded-xl border border-blue-200 dark:border-blue-800">
+                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                <i class="fas fa-info-circle text-blue-500"></i>
+                                ทดสอบการเชื่อมต่อ
+                            </h4>
+                            <div class="code-block mt-2">
+                                <pre class="!mt-0"><code class="language-bash"># จากเครื่องอื่น ping ไปที่เครื่อง server
+ping 192.168.1.100
+
+# ถ้าได้ reply = เชื่อมต่อได้
+# ถ้า timeout = มีปัญหา firewall หรือคนละวง LAN</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Warning -->
+                <section class="mb-12">
+                    <div class="callout callout-danger">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-shield-halved text-red-500 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-red-800 dark:text-red-300 mb-1">⚠️ คำเตือนด้านความปลอดภัย</h4>
+                                <ul class="list-disc list-inside text-sm text-red-700 dark:text-red-400 space-y-1 ml-2">
+                                    <li>แชร์เฉพาะในวง LAN ที่เชื่อถือได้เท่านั้น</li>
+                                    <li>อย่าเปิด port 8000 สู่ Internet สาธารณะ (ถ้าไม่มีระบบ auth)</li>
+                                    <li>ถ้าต้องการแชร์ผ่าน Internet ให้ใช้ VPN หรือ Cloudflare Tunnel แทน</li>
+                                    <li>ระวังข้อมูลสำคัญ อาจถูกเข้าถึงโดยผู้ใช้คนอื่นในวง LAN</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Navigation Footer -->
+                <div class="flex items-center justify-between pt-8 border-t border-gray-200 dark:border-gray-800">
+                    <a href="getting-started.html" class="group flex items-center gap-2 px-5 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition">
+                        <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                        Quick Start
+                    </a>
+                    <a href="features.html" class="group flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition shadow-lg shadow-blue-500/20">
+                        ฟีเจอร์ทั้งหมด
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR (TOC) -->
+        <aside class="hidden xl:block fixed right-0 top-16 bottom-0 w-64 border-l border-gray-200 dark:border-gray-800 overflow-y-auto">
+            <div class="p-6">
+                <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">ในหน้านี้</h4>
+                <nav id="toc" class="space-y-1 text-sm"></nav>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="lg:ml-72 xl:mr-64 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+            © 2026 AI Generator Studio. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Version History — AI Generator Studio Docs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: { 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' } } } }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans antialiased">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+        <div class="flex items-center justify-between h-16 px-4 lg:px-6">
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-wand-magic-sparkles text-white text-sm"></i>
+                    </div>
+                    <span class="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI Generator Studio</span>
+                    <span class="hidden sm:inline-block text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full font-medium">Docs</span>
+                </a>
+            </div>
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <input type="text" id="search-input" placeholder="ค้นหาเอกสาร... (Ctrl+K)" class="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                    <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                </button>
+                <a href="https://github.com/tontheonelove/AI-Generator-Studio-Dashboard" target="_blank" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <i class="fab fa-github text-gray-600 dark:text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-16">
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-72 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 overflow-y-auto z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <nav class="p-4 space-y-1">
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">เริ่มต้นใช้งาน</h3>
+                    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-home w-4 text-center"></i> หน้าแรก
+                    </a>
+                    <a href="getting-started.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-rocket w-4 text-center"></i> Quick Start
+                    </a>
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">การตั้งค่า</h3>
+                    <a href="configuration.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-gear w-4 text-center"></i> การตั้งค่า
+                    </a>
+                    <a href="lan-sharing.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-network-wired w-4 text-center"></i> แชร์ผ่าน LAN
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">ฟีเจอร์</h3>
+                    <a href="features.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-star w-4 text-center"></i> ภาพรวมฟีเจอร์
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">API Reference</h3>
+                    <a href="api-reference.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-code w-4 text-center"></i> API Overview
+                    </a>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">ช่วยเหลือ</h3>
+                    <a href="changelog.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                        <i class="fas fa-clock-rotate-left w-4 text-center"></i> Version History
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="lg:ml-72 xl:mr-64 min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+                <!-- Breadcrumb -->
+                <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8">
+                    <a href="index.html" class="hover:text-blue-600 transition"><i class="fas fa-home"></i></a>
+                    <i class="fas fa-chevron-right text-[10px]"></i>
+                    <span class="text-gray-900 dark:text-gray-200">Version History</span>
+                </nav>
+
+                <!-- Page Header -->
+                <div class="mb-10">
+                    <h1 class="text-4xl lg:text-5xl font-bold mb-4">
+                        <i class="fas fa-clock-rotate-left text-purple-500 mr-2"></i>
+                        Version History
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-400">
+                        ติดตามการพัฒนาและฟีเจอร์ใหม่ของ AI Generator Studio
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-500 via-blue-500 to-gray-300 dark:to-gray-700"></div>
+
+                    <!-- V3 - Current Version -->
+                    <div class="relative pl-14 pb-12">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-gray-950 shadow-lg">
+                            <i class="fas fa-star text-white text-xs"></i>
+                        </div>
+                        <div class="p-6 bg-gradient-to-br from-emerald-50 to-blue-50 dark:from-emerald-900/20 dark:to-blue-900/20 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700 shadow-lg">
+                            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                                <div>
+                                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                                        <i class="fas fa-rocket text-emerald-500"></i>
+                                        Version 3.0
+                                    </h2>
+                                    <p class="text-gray-500 dark:text-gray-400 text-sm">🚀 Current Version</p>
+                                </div>
+                                <span class="px-3 py-1 bg-emerald-500 text-white rounded-full text-xs font-bold">
+                                    <i class="fas fa-calendar mr-1"></i> 2 มิ.ย. 2569
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>Audio Generation</strong> (AceStep 1.5)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>Tools Tab</strong> (RTX Upscale)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>LTX 2.3 Lipsync</strong> (Video + Audio)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>RTX Video Upscale</strong> (รองรับ .mp4)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>ปรับปรุง Gallery รองรับหลาย Format</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white/50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-emerald-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>Version Badge & Update Modal</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- V1.5 -->
+                    <div class="relative pl-14 pb-12">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-gray-950 shadow-lg">
+                            <span class="text-white text-xs font-bold">1.5</span>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                                <h2 class="text-2xl font-bold flex items-center gap-2">
+                                    <i class="fas fa-code-branch text-blue-500"></i>
+                                    Version 1.5
+                                </h2>
+                                <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-xs font-bold">
+                                    <i class="fas fa-calendar mr-1"></i> 27 พ.ค. 2569
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-blue-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>Video Generation</strong> (LTX Video 2.3)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-blue-500 mt-0.5"></i>
+                                    <span>เพิ่ม <strong>Edit Tab</strong> (Face Swap + Qwen Edit)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-gray-50 dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-blue-500 mt-0.5"></i>
+                                    <span>ระบบ <strong>Real-time Progress Bar</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- V1.0 -->
+                    <div class="relative pl-14 pb-4">
+                        <div class="absolute left-0 top-0 w-8 h-8 bg-gray-400 dark:bg-gray-600 rounded-full flex items-center justify-center ring-4 ring-white dark:ring-gray-950 shadow-lg">
+                            <span class="text-white text-xs font-bold">1.0</span>
+                        </div>
+                        <div class="p-6 bg-gray-50 dark:bg-gray-800/30 rounded-2xl border border-gray-200 dark:border-gray-700">
+                            <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                                <h2 class="text-2xl font-bold flex items-center gap-2">
+                                    <i class="fas fa-seedling text-gray-500"></i>
+                                    Version 1.0
+                                </h2>
+                                <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-xs font-bold">
+                                    <i class="fas fa-calendar mr-1"></i> Initial Release
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 p-2 bg-white dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-gray-500 mt-0.5"></i>
+                                    <span>Image Generation (6 Models)</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-gray-500 mt-0.5"></i>
+                                    <span>LoRA Support</span>
+                                </div>
+                                <div class="flex items-start gap-2 p-2 bg-white dark:bg-gray-900/30 rounded-lg">
+                                    <i class="fas fa-check-circle text-gray-500 mt-0.5"></i>
+                                    <span>Gallery System</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 mb-8">
+                    <div class="p-5 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
+                        <i class="fas fa-code-commit text-blue-500 text-3xl mb-2"></i>
+                        <div class="text-3xl font-bold text-blue-700 dark:text-blue-300">3</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400">Versions</div>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl border border-purple-200 dark:border-purple-800 text-center">
+                        <i class="fas fa-star text-purple-500 text-3xl mb-2"></i>
+                        <div class="text-3xl font-bold text-purple-700 dark:text-purple-300">12+</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400">Features</div>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20 rounded-xl border border-emerald-200 dark:border-emerald-800 text-center">
+                        <i class="fas fa-cube text-emerald-500 text-3xl mb-2"></i>
+                        <div class="text-3xl font-bold text-emerald-700 dark:text-emerald-300">12</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400">AI Models</div>
+                    </div>
+                    <div class="p-5 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 rounded-xl border border-pink-200 dark:border-pink-800 text-center">
+                        <i class="fas fa-plug text-pink-500 text-3xl mb-2"></i>
+                        <div class="text-3xl font-bold text-pink-700 dark:text-pink-300">13</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400">API Endpoints</div>
+                    </div>
+                </div>
+
+                <!-- Subscribe -->
+                <div class="p-6 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl text-white text-center">
+                    <i class="fas fa-bell text-4xl mb-3"></i>
+                    <h3 class="text-2xl font-bold mb-2">ติดตามอัปเดต</h3>
+                    <p class="mb-4 text-blue-100">กด Star บน GitHub เพื่อรับการแจ้งเตือนเมื่อมีเวอร์ชันใหม่</p>
+                    <a href="https://github.com/tontheonelove/AI-Generator-Studio-Dashboard" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-xl font-semibold hover:bg-gray-100 transition">
+                        <i class="fab fa-github"></i>
+                        Star on GitHub
+                    </a>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR (TOC) -->
+        <aside class="hidden xl:block fixed right-0 top-16 bottom-0 w-64 border-l border-gray-200 dark:border-gray-800 overflow-y-auto">
+            <div class="p-6">
+                <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">ในหน้านี้</h4>
+                <nav id="toc" class="space-y-1 text-sm"></nav>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="lg:ml-72 xl:mr-64 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+            © 2026 AI Generator Studio. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/search.js"></script>
+</body>
+</html>
